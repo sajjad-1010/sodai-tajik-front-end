@@ -1,0 +1,210 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif}
+.pg{background:#0c0c12;min-height:100vh;padding:0 0 80px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid #1e1e2e}
+.logo{font-size:17px;font-weight:700;color:#f5c842;letter-spacing:-0.5px}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:#888;text-decoration:none;cursor:pointer}
+.nav-links a:hover{color:#eee}
+.nav-right{display:flex;align-items:center;gap:12px}
+.search{background:#1a1a2a;border:1px solid #2a2a3a;border-radius:20px;padding:7px 14px;color:#aaa;font-size:13px;width:200px;outline:none}
+.btn-login{background:transparent;border:1px solid #333;color:#ccc;padding:7px 16px;border-radius:20px;font-size:13px;cursor:pointer}
+.btn-login:hover{border-color:#555;color:#fff}
+.hero-bar{padding:32px 32px 8px;display:flex;align-items:flex-end;justify-content:space-between}
+.hero-title{font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px}
+.hero-sub{font-size:13px;color:#555;margin-top:4px}
+.filter-row{display:flex;gap:8px;padding:16px 32px;overflow-x:auto}
+.pill{background:#1a1a2a;border:1px solid #2a2a3a;color:#888;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;white-space:nowrap}
+.pill.active{background:#f5c842;border-color:#f5c842;color:#0c0c12;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:16px 32px}
+.card{background:#13131f;border:1px solid #1e1e2e;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:#2e2e3e}
+.cover{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;position:relative}
+.cover-mock{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;letter-spacing:-1px;color:rgba(255,255,255,0.15)}
+.card-body{padding:12px}
+.card-title{font-size:13px;font-weight:600;color:#e8e8e8;margin-bottom:3px;line-height:1.3}
+.card-author{font-size:11px;color:#555;margin-bottom:8px}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.price{font-size:13px;font-weight:700;color:#f5c842}
+.state-badge{font-size:10px;padding:3px 8px;border-radius:10px;font-weight:600}
+.s-owned{background:#0d2b1a;color:#3dba6e;border:1px solid #1a4a2a}
+.s-pending{background:#2a1f08;color:#f5a623;border:1px solid #4a3010}
+.s-locked{background:#1e1e2e;color:#555;border:1px solid #2a2a3a}
+.s-expired{background:#2a1010;color:#e24b4a;border:1px solid #4a1818}
+.play-btn{width:28px;height:28px;border-radius:50%;background:#f5c842;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.play-btn svg{margin-left:2px}
+.lock-icon{width:28px;height:28px;border-radius:50%;background:#1e1e2e;display:flex;align-items:center;justify-content:center}
+.section-label{padding:24px 32px 8px;font-size:11px;font-weight:700;color:#444;letter-spacing:1.5px;text-transform:uppercase}
+.player-bar{position:sticky;bottom:0;background:#13131f;border-top:1px solid #1e1e2e;padding:12px 32px;display:flex;align-items:center;gap:16px}
+.player-cover{width:40px;height:40px;border-radius:6px;background:#f5c842;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#0c0c12;flex-shrink:0}
+.player-info{flex:1;min-width:0}
+.player-title{font-size:13px;font-weight:600;color:#e8e8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-author{font-size:11px;color:#555}
+.progress-wrap{flex:2;display:flex;align-items:center;gap:8px}
+.progress-bg{flex:1;height:3px;background:#2a2a3a;border-radius:2px;cursor:pointer}
+.progress-fill{height:3px;background:#f5c842;border-radius:2px;width:38%}
+.time{font-size:11px;color:#555;min-width:32px}
+.ctrl{display:flex;align-items:center;gap:12px}
+.ctrl-btn{background:none;border:none;color:#aaa;cursor:pointer;padding:4px;display:flex;align-items:center;font-size:11px;gap:4px}
+.ctrl-btn:hover{color:#fff}
+.c1{background:#1e2a3a}
+.c2{background:#1a2a1a}
+.c3{background:#2a1a2a}
+.c4{background:#2a1a10}
+.c5{background:#101a2a}
+.c6{background:#221a10}
+</style>
+<div class="pg">
+<nav class="nav">
+  <div class="logo">Kitab</div>
+  <div class="nav-links"><a>Catalog</a><a>New releases</a><a>Categories</a></div>
+  <div class="nav-right">
+    <input class="search" placeholder="Search books...">
+    <button class="btn-login">Sign in</button>
+    <div style="width:32px;height:32px;border-radius:50%;background:#f5c842;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0c0c12">S</div>
+  </div>
+</nav>
+
+<div class="hero-bar">
+  <div><div class="hero-title">Catalog</div><div class="hero-sub">1,240 audiobooks in Persian, English & Russian</div></div>
+  <div style="font-size:12px;color:#555">Sort: <span style="color:#aaa">Most popular</span></div>
+</div>
+
+<div class="filter-row">
+  <div class="pill active">All</div>
+  <div class="pill">Fiction</div>
+  <div class="pill">Self-help</div>
+  <div class="pill">History</div>
+  <div class="pill">Philosophy</div>
+  <div class="pill">Science</div>
+  <div class="pill">Business</div>
+  <div class="pill">Biography</div>
+</div>
+
+<div class="section-label">Your library</div>
+<div class="grid">
+
+  <div class="card">
+    <div class="cover-mock c1">
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;font-weight:600;padding:12px;text-align:center;line-height:1.4">The Psychology<br>of Money</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">The Psychology of Money</div>
+      <div class="card-author">Morgan Housel · 5h 48m</div>
+      <div class="card-footer">
+        <span class="state-badge s-owned">Owned</span>
+        <div class="play-btn"><svg width="10" height="12" viewBox="0 0 10 12" fill="#0c0c12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#f5a62340">
+    <div class="cover-mock c6">
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;font-weight:600;padding:12px;text-align:center;line-height:1.4">Atomic<br>Habits</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">Atomic Habits</div>
+      <div class="card-author">James Clear · 5h 35m</div>
+      <div class="card-footer">
+        <span class="state-badge s-pending">Verifying...</span>
+        <div class="lock-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="#f5a623"><rect x="2" y="6" width="8" height="8" rx="2"/><path d="M3 6V4a3 3 0 016 0v2" stroke="#f5a623" stroke-width="1.5" fill="none"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#e24b4a30">
+    <div class="cover-mock c4">
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;font-weight:600;padding:12px;text-align:center;line-height:1.4">Sapiens</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">Sapiens</div>
+      <div class="card-author">Yuval Noah Harari · 15h 17m</div>
+      <div class="card-footer">
+        <span class="state-badge s-expired">Access expired</span>
+        <div class="lock-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="#e24b4a"><rect x="2" y="6" width="8" height="8" rx="2"/><path d="M3 6V4a3 3 0 016 0v2" stroke="#e24b4a" stroke-width="1.5" fill="none"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Browse all</div>
+<div class="grid">
+
+  <div class="card">
+    <div class="cover-mock c3">
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;font-weight:600;padding:12px;text-align:center;line-height:1.4">Man's Search<br>for Meaning</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">Man's Search for Meaning</div>
+      <div class="card-author">Viktor Frankl · 4h 45m</div>
+      <div class="card-footer">
+        <span class="price">$12.99</span>
+        <div class="lock-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="#555"><rect x="2" y="6" width="8" height="8" rx="2"/><path d="M3 6V4a3 3 0 016 0v2" stroke="#555" stroke-width="1.5" fill="none"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cover-mock c5">
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;font-weight:600;padding:12px;text-align:center;line-height:1.4">Thinking,<br>Fast and Slow</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">Thinking, Fast and Slow</div>
+      <div class="card-author">Daniel Kahneman · 20h 2m</div>
+      <div class="card-footer">
+        <span class="price">$14.99</span>
+        <div class="lock-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="#555"><rect x="2" y="6" width="8" height="8" rx="2"/><path d="M3 6V4a3 3 0 016 0v2" stroke="#555" stroke-width="1.5" fill="none"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cover-mock c2">
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;font-weight:600;padding:12px;text-align:center;line-height:1.4">The Power<br>of Now</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">The Power of Now</div>
+      <div class="card-author">Eckhart Tolle · 7h 37m</div>
+      <div class="card-footer">
+        <span class="price">$9.99</span>
+        <div class="lock-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="#555"><rect x="2" y="6" width="8" height="8" rx="2"/><path d="M3 6V4a3 3 0 016 0v2" stroke="#555" stroke-width="1.5" fill="none"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cover-mock c1" style="background:#1a1a2e">
+      <span style="color:rgba(255,255,255,0.6);font-size:11px;font-weight:600;padding:12px;text-align:center;line-height:1.4">Deep<br>Work</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">Deep Work</div>
+      <div class="card-author">Cal Newport · 7h 44m</div>
+      <div class="card-footer">
+        <span class="price">$11.99</span>
+        <div class="lock-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="#555"><rect x="2" y="6" width="8" height="8" rx="2"/><path d="M3 6V4a3 3 0 016 0v2" stroke="#555" stroke-width="1.5" fill="none"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="player-bar">
+  <div class="player-cover">TPoM</div>
+  <div class="player-info">
+    <div class="player-title">The Psychology of Money</div>
+    <div class="player-author">Morgan Housel</div>
+  </div>
+  <div class="progress-wrap">
+    <span class="time">1:22:14</span>
+    <div class="progress-bg"><div class="progress-fill"></div></div>
+    <span class="time">3:36:00</span>
+  </div>
+  <div class="ctrl">
+    <button class="ctrl-btn"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><text x="0" y="12" font-size="11">⏮</text></svg> 15s</button>
+    <div style="width:36px;height:36px;border-radius:50%;background:#f5c842;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="12" height="14" viewBox="0 0 12 14" fill="#0c0c12"><rect x="0" y="0" width="4" height="14" rx="1"/><rect x="8" y="0" width="4" height="14" rx="1"/></svg></div>
+    <button class="ctrl-btn">+15s</button>
+    <button class="ctrl-btn" style="color:#555;font-size:12px">1.0×</button>
+  </div>
+</div>
+</div>

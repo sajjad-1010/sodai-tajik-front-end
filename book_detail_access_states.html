@@ -1,0 +1,162 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.pg{background:#0c0c12;padding:24px;font-family:'Inter',sans-serif}
+.label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#444;text-transform:uppercase;margin-bottom:12px}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.card{background:#13131f;border:1px solid #1e1e2e;border-radius:14px;overflow:hidden}
+.card-inner{padding:16px}
+.top{display:flex;gap:14px;margin-bottom:14px}
+.cover{width:72px;height:96px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(255,255,255,0.5);text-align:center;padding:6px;line-height:1.3}
+.meta{flex:1;min-width:0}
+.book-title{font-size:14px;font-weight:700;color:#e8e8e8;margin-bottom:3px;line-height:1.3}
+.author{font-size:12px;color:#555;margin-bottom:8px}
+.duration{font-size:11px;color:#444}
+.state-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;margin-bottom:10px}
+.s-guest{background:#1e1e2e;color:#555;border:1px solid #2a2a3a}
+.s-login{background:#0d1e2e;color:#378add;border:1px solid #1a3a5a}
+.s-owned{background:#0d2b1a;color:#3dba6e;border:1px solid #1a4a2a}
+.s-pending{background:#2a1f08;color:#f5a623;border:1px solid #4a3010}
+.s-expired{background:#2a1010;color:#e24b4a;border:1px solid #4a1818}
+.cta{width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;letter-spacing:0.2px;display:flex;align-items:center;justify-content:center;gap:8px}
+.cta-primary{background:#f5c842;color:#0c0c12}
+.cta-secondary{background:#1a1a2a;color:#888;border:1px solid #2a2a3a}
+.cta-disabled{background:#1a1a2a;color:#333;cursor:not-allowed}
+.cta-danger{background:#2a1010;color:#e24b4a;border:1px solid #4a1818}
+.progress-mini{height:3px;background:#1e1e2e;border-radius:2px;margin:10px 0 4px}
+.progress-fill-mini{height:3px;background:#f5c842;border-radius:2px}
+.time-row{display:flex;justify-content:space-between;font-size:10px;color:#444}
+.mini-player{display:flex;align-items:center;gap:10px;background:#0c0c12;border-radius:8px;padding:10px;margin-top:10px}
+.play-sm{width:28px;height:28px;border-radius:50%;background:#f5c842;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.divider{height:1px;background:#1e1e2e;margin:12px 0}
+.info-row{display:flex;justify-content:space-between;font-size:11px;color:#555;padding:3px 0}
+.info-val{color:#888}
+.pending-spinner{width:16px;height:16px;border:2px solid #f5a62330;border-top-color:#f5a623;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{background:#1a0808;border:1px solid #4a1818;border-radius:8px;padding:10px;margin-bottom:10px;font-size:11px;color:#e24b4a;line-height:1.5}
+.price-big{font-size:20px;font-weight:800;color:#f5c842;margin-bottom:12px}
+</style>
+<div class="pg">
+<div class="label">Book detail — access states</div>
+<div class="states">
+
+  <div class="card">
+    <div style="padding:8px 16px;background:#0f0f1a;border-bottom:1px solid #1e1e2e;font-size:10px;font-weight:700;color:#444;letter-spacing:1px">GUEST — not logged in</div>
+    <div class="card-inner">
+      <div class="top">
+        <div class="cover" style="background:#1e2a3a">The Psychology<br>of Money</div>
+        <div class="meta">
+          <div class="state-tag s-guest">Guest</div>
+          <div class="book-title">The Psychology of Money</div>
+          <div class="author">Morgan Housel</div>
+          <div class="duration">5h 48m · English</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="info-row"><span>Category</span><span class="info-val">Self-help</span></div>
+      <div class="info-row"><span>Language</span><span class="info-val">English</span></div>
+      <div class="divider"></div>
+      <div class="price-big">$12.99</div>
+      <button class="cta cta-primary" style="margin-bottom:8px">Sign in to purchase</button>
+      <button class="cta cta-secondary">Preview (3 min free)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="padding:8px 16px;background:#0f0f1a;border-bottom:1px solid #1e1e2e;font-size:10px;font-weight:700;color:#1a4a8a;letter-spacing:1px">LOGGED IN — not purchased</div>
+    <div class="card-inner">
+      <div class="top">
+        <div class="cover" style="background:#1a2a1a">Atomic<br>Habits</div>
+        <div class="meta">
+          <div class="state-tag s-login">Logged in</div>
+          <div class="book-title">Atomic Habits</div>
+          <div class="author">James Clear</div>
+          <div class="duration">5h 35m · English</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="info-row"><span>Category</span><span class="info-val">Self-help</span></div>
+      <div class="info-row"><span>Language</span><span class="info-val">English</span></div>
+      <div class="divider"></div>
+      <div class="price-big">$9.99</div>
+      <button class="cta cta-primary" style="margin-bottom:8px">Buy now — $9.99</button>
+      <button class="cta cta-secondary">Preview (3 min free)</button>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#1a4a2a">
+    <div style="padding:8px 16px;background:#0a1a0f;border-bottom:1px solid #1a4a2a;font-size:10px;font-weight:700;color:#3dba6e;letter-spacing:1px">PURCHASED — full access</div>
+    <div class="card-inner">
+      <div class="top">
+        <div class="cover" style="background:#2a1a2a">Man's Search<br>for Meaning</div>
+        <div class="meta">
+          <div class="state-tag s-owned">Owned</div>
+          <div class="book-title">Man's Search for Meaning</div>
+          <div class="author">Viktor Frankl</div>
+          <div class="duration">4h 45m · English</div>
+        </div>
+      </div>
+      <div class="progress-mini"><div class="progress-fill-mini" style="width:62%"></div></div>
+      <div class="time-row"><span>2h 57m played</span><span>1h 48m left</span></div>
+      <div class="mini-player">
+        <div class="play-sm"><svg width="10" height="12" viewBox="0 0 10 12" fill="#0c0c12"><polygon points="0,0 10,6 0,12"/></svg></div>
+        <div style="flex:1">
+          <div style="font-size:11px;color:#aaa">Continue from chapter 4</div>
+          <div style="font-size:10px;color:#555">Last played 2 hours ago</div>
+        </div>
+        <div style="font-size:11px;color:#555">1.0×</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#4a3010">
+    <div style="padding:8px 16px;background:#1a1008;border-bottom:1px solid #4a3010;font-size:10px;font-weight:700;color:#f5a623;letter-spacing:1px">PAYMENT — pending verification</div>
+    <div class="card-inner">
+      <div class="top">
+        <div class="cover" style="background:#1a1a2e">Deep<br>Work</div>
+        <div class="meta">
+          <div class="state-tag s-pending"><div class="pending-spinner"></div>Verifying</div>
+          <div class="book-title">Deep Work</div>
+          <div class="author">Cal Newport</div>
+          <div class="duration">7h 44m · English</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div style="background:#1e1808;border:1px solid #4a3010;border-radius:8px;padding:12px;margin-bottom:10px">
+        <div style="font-size:12px;color:#f5a623;font-weight:600;margin-bottom:4px">Confirming your payment...</div>
+        <div style="font-size:11px;color:#7a5a20;line-height:1.6">Your payment was received. We're waiting for confirmation from Stripe. This usually takes a few seconds. Do not close this page.</div>
+      </div>
+      <button class="cta cta-disabled">Access will unlock automatically</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="label">Access expired / invalid state</div>
+<div class="card" style="border-color:#4a1818">
+  <div style="padding:8px 16px;background:#1a0808;border-bottom:1px solid #4a1818;font-size:10px;font-weight:700;color:#e24b4a;letter-spacing:1px">ACCESS EXPIRED / INVALID SIGNED URL</div>
+  <div class="card-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <div class="top">
+        <div class="cover" style="background:#2a1010">Sapiens</div>
+        <div class="meta">
+          <div class="state-tag s-expired">Expired</div>
+          <div class="book-title">Sapiens</div>
+          <div class="author">Yuval Noah Harari</div>
+        </div>
+      </div>
+      <div class="error-box">Your session has expired. We're refreshing your access link automatically...</div>
+      <button class="cta cta-danger">Retry access</button>
+    </div>
+    <div style="background:#0f0808;border-radius:8px;padding:12px;font-size:11px;color:#555">
+      <div style="color:#e24b4a;font-weight:700;margin-bottom:8px;font-size:12px">What happened?</div>
+      <div style="margin-bottom:6px;color:#666">• Signed URL expired (15 min limit)</div>
+      <div style="margin-bottom:6px;color:#666">• Frontend retries automatically</div>
+      <div style="margin-bottom:6px;color:#666">• If retry fails → show this message</div>
+      <div style="margin-bottom:6px;color:#666">• Never show raw 401/403 to user</div>
+      <div style="color:#444;margin-top:10px;font-size:10px">Backend endpoint:<br><span style="color:#666;font-family:monospace">POST /player/access/:id</span></div>
+    </div>
+  </div>
+</div>
+
+</div>

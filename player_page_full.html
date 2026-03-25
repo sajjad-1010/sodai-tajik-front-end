@@ -1,0 +1,195 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.pg{background:#0c0c12;font-family:'Inter',sans-serif;padding:24px}
+.label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#444;text-transform:uppercase;margin-bottom:12px}
+.player-wrap{background:#13131f;border:1px solid #1e1e2e;border-radius:16px;overflow:hidden;margin-bottom:20px}
+.player-top{display:grid;grid-template-columns:300px 1fr;min-height:340px}
+.cover-panel{background:#0c0c18;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;border-right:1px solid #1e1e2e}
+.cover-art{width:180px;height:240px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:rgba(255,255,255,0.4);text-align:center;padding:16px;line-height:1.4;margin-bottom:16px}
+.cover-title{font-size:14px;font-weight:700;color:#e8e8e8;text-align:center;margin-bottom:4px}
+.cover-author{font-size:12px;color:#555;text-align:center}
+.player-main{padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between}
+.chapter-list{flex:1;overflow:hidden}
+.ch-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#333;text-transform:uppercase;margin-bottom:12px}
+.ch-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;transition:background .15s;margin-bottom:2px}
+.ch-item:hover{background:#1a1a2a}
+.ch-item.active{background:#1a1a0a;border:1px solid #3a3010}
+.ch-num{font-size:10px;color:#444;min-width:20px}
+.ch-info{flex:1}
+.ch-name{font-size:12px;color:#aaa}
+.ch-name.active{color:#f5c842;font-weight:600}
+.ch-dur{font-size:10px;color:#444;margin-top:1px}
+.ch-done{color:#3dba6e;font-size:10px}
+.controls{border-top:1px solid #1e1e2e;padding:20px 32px}
+.progress-area{margin-bottom:16px}
+.progress-bg{height:4px;background:#1e1e2e;border-radius:2px;cursor:pointer;position:relative;margin-bottom:6px}
+.progress-fill{height:4px;background:#f5c842;border-radius:2px;width:38%;position:relative}
+.progress-fill::after{content:'';position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#f5c842}
+.time-row{display:flex;justify-content:space-between;font-size:11px;color:#444}
+.ctrl-row{display:flex;align-items:center;justify-content:center;gap:20px}
+.ctrl-btn{background:none;border:none;color:#666;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;transition:color .15s;padding:4px 8px;border-radius:8px}
+.ctrl-btn:hover{color:#aaa;background:#1a1a2a}
+.play-main{width:52px;height:52px;border-radius:50%;background:#f5c842;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s}
+.play-main:hover{transform:scale(1.05)}
+.speed-btn{background:#1a1a2a;border:1px solid #2a2a3a;color:#888;padding:5px 10px;border-radius:8px;font-size:11px;cursor:pointer}
+.vol-row{display:flex;align-items:center;gap:8px;margin-left:auto}
+.vol-slider{width:80px;height:3px;accent-color:#f5c842}
+.states-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.state-card{background:#13131f;border:1px solid #1e1e2e;border-radius:12px;overflow:hidden}
+.state-hdr{padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:1px;border-bottom:1px solid #1e1e2e}
+.state-body{padding:12px}
+.mini-prog{height:3px;background:#1e1e2e;border-radius:2px;margin:8px 0 4px}
+.mini-fill{height:3px;border-radius:2px}
+.spinner{width:18px;height:18px;border:2px solid #f5c84230;border-top-color:#f5c842;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.retry-flow{background:#13131f;border:1px solid #1e1e2e;border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.flow-step{padding:12px 16px;border-right:1px solid #1e1e2e;font-size:11px}
+.flow-step:last-child{border-right:none}
+.flow-title{font-weight:700;margin-bottom:6px;font-size:12px}
+.flow-sub{color:#555;line-height:1.6}
+.flow-code{font-family:monospace;font-size:10px;color:#666;background:#0c0c12;padding:4px 8px;border-radius:4px;margin-top:8px;display:block}
+</style>
+<div class="pg">
+
+<div class="label">Player page — full view</div>
+<div class="player-wrap">
+  <div class="player-top">
+    <div class="cover-panel">
+      <div class="cover-art" style="background:#1e2a3a">The Psychology<br>of Money</div>
+      <div class="cover-title">The Psychology of Money</div>
+      <div class="cover-author">Morgan Housel</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <div style="background:#0d2b1a;color:#3dba6e;font-size:10px;padding:3px 8px;border-radius:8px;font-weight:600">Owned</div>
+        <div style="background:#1e1e2e;color:#555;font-size:10px;padding:3px 8px;border-radius:8px">5h 48m</div>
+      </div>
+    </div>
+    <div class="player-main">
+      <div>
+        <div class="ch-label">Chapters</div>
+        <div class="ch-item">
+          <span class="ch-num">1</span>
+          <div class="ch-info"><div class="ch-name" style="color:#3dba6e">No One's Crazy</div><div class="ch-dur">18 min</div></div>
+          <span class="ch-done">✓</span>
+        </div>
+        <div class="ch-item">
+          <span class="ch-num">2</span>
+          <div class="ch-info"><div class="ch-name" style="color:#3dba6e">Luck & Risk</div><div class="ch-dur">22 min</div></div>
+          <span class="ch-done">✓</span>
+        </div>
+        <div class="ch-item active">
+          <span class="ch-num" style="color:#f5c842">3</span>
+          <div class="ch-info"><div class="ch-name active">Never Enough</div><div class="ch-dur">31 min · playing</div></div>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="#f5c842"><polygon points="2,2 10,6 2,10"/></svg>
+        </div>
+        <div class="ch-item">
+          <span class="ch-num">4</span>
+          <div class="ch-info"><div class="ch-name">Confounding Compounding</div><div class="ch-dur">28 min</div></div>
+        </div>
+        <div class="ch-item">
+          <span class="ch-num">5</span>
+          <div class="ch-info"><div class="ch-name">Getting Wealthy vs Staying Wealthy</div><div class="ch-dur">35 min</div></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #1e1e2e">
+        <div style="width:8px;height:8px;border-radius:50%;background:#3dba6e"></div>
+        <span style="font-size:11px;color:#555">Streaming · Signed URL valid for <span style="color:#888">12 min</span></span>
+        <span style="font-size:10px;color:#333;margin-left:auto">Auto-refresh on</span>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="progress-area">
+      <div class="progress-bg"><div class="progress-fill"></div></div>
+      <div class="time-row"><span>1:22:14</span><span>Chapter 3 — 12:40 / 31:00</span><span>3:36:00</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <button class="speed-btn">1.0×</button>
+      <div class="ctrl-row">
+        <button class="ctrl-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3v10l5-5zm5 0v10l7-5z"/></svg>
+          <span>-30s</span>
+        </button>
+        <button class="ctrl-btn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M1 2v10l5-5zm5 0v10l5-5z"/></svg>
+          <span>-15s</span>
+        </button>
+        <div class="play-main">
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="#0c0c12"><rect x="0" y="0" width="5" height="18" rx="2"/><rect x="11" y="0" width="5" height="18" rx="2"/></svg>
+        </div>
+        <button class="ctrl-btn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 2v10l5-5zm5 0v10l5-5z"/></svg>
+          <span>+15s</span>
+        </button>
+        <button class="ctrl-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3v10l5-5zm5 0v10l5-5z"/></svg>
+          <span>+30s</span>
+        </button>
+      </div>
+      <div class="vol-row">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="#555"><path d="M2 5h3l3-3v10l-3-3H2z"/><path d="M9 4a3 3 0 010 6" stroke="#555" stroke-width="1.2" fill="none"/></svg>
+        <input type="range" class="vol-slider" value="80">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label">Player states — silent retry flow</div>
+<div class="states-grid">
+  <div class="state-card">
+    <div class="state-hdr" style="color:#378add">Loading — fetching signed URL</div>
+    <div class="state-body">
+      <div class="spinner"></div>
+      <div style="text-align:center;font-size:12px;color:#555;margin-bottom:8px">Preparing your audio...</div>
+      <div class="mini-prog"><div class="mini-fill" style="background:#378add;width:30%;animation:prog 1.5s ease-in-out infinite alternate"></div></div>
+      <style>@keyframes prog{from{width:20%}to{width:80%}}</style>
+      <div style="font-size:10px;color:#333;text-align:center">POST /player/access/:id</div>
+    </div>
+  </div>
+  <div class="state-card" style="border-color:#1a4a2a">
+    <div class="state-hdr" style="color:#3dba6e">Playing — URL valid</div>
+    <div class="state-body">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#3dba6e"></div>
+        <span style="font-size:11px;color:#3dba6e">Streaming</span>
+        <span style="font-size:10px;color:#333;margin-left:auto">11 min left</span>
+      </div>
+      <div class="mini-prog"><div class="mini-fill" style="background:#f5c842;width:62%"></div></div>
+      <div style="font-size:10px;color:#555;margin-top:6px">Auto-refresh at 2 min remaining</div>
+      <div style="font-size:10px;color:#333;margin-top:4px">Silent background refresh</div>
+    </div>
+  </div>
+  <div class="state-card" style="border-color:#4a1818">
+    <div class="state-hdr" style="color:#e24b4a">401/403 — silent retry</div>
+    <div class="state-body">
+      <div style="font-size:11px;color:#555;margin-bottom:8px;line-height:1.6">Audio paused briefly. Re-fetching access link automatically...</div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:10px;display:flex;justify-content:space-between"><span style="color:#333">Attempt 1</span><span style="color:#3dba6e">OK</span></div>
+        <div style="font-size:10px;display:flex;justify-content:space-between"><span style="color:#333">Attempt 2</span><span style="color:#555">...</span></div>
+        <div style="font-size:10px;display:flex;justify-content:space-between"><span style="color:#333">Attempt 3</span><span style="color:#555">...</span></div>
+      </div>
+      <div style="font-size:10px;color:#e24b4a;margin-top:8px">Show error only after 3 fails</div>
+    </div>
+  </div>
+</div>
+
+<div class="label">Silent retry — implementation guide for frontend</div>
+<div class="retry-flow">
+  <div class="flow-step">
+    <div class="flow-title" style="color:#378add">1. Proactive refresh</div>
+    <div class="flow-sub">URL expires in 15 min. Refresh silently when 2 min remain. User never notices.</div>
+    <code class="flow-code">if (urlAge > 13 * 60) refetch()</code>
+  </div>
+  <div class="flow-step">
+    <div class="flow-title" style="color:#f5a623">2. On 401/403 error</div>
+    <div class="flow-sub">Pause audio. Retry up to 3 times with 1s delay. Resume if new URL arrives.</div>
+    <code class="flow-code">retry(3, 1000).then(resume)</code>
+  </div>
+  <div class="flow-step">
+    <div class="flow-title" style="color:#e24b4a">3. Final failure only</div>
+    <div class="flow-sub">Only after 3 failed retries show user message. Never expose raw 401/403.</div>
+    <code class="flow-code">showError("Retry access")</code>
+  </div>
+</div>
+
+</div>
