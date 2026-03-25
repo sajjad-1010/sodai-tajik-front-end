@@ -1,13 +1,14 @@
+import { AuthEntry } from "@/components/auth/auth-entry";
 import { SiteShell } from "@/components/layout/site-shell";
-import { RoutePlaceholder } from "@/components/ui/route-placeholder";
 
 export default function LoginPage() {
   return (
     <SiteShell>
-      <RoutePlaceholder
+      <AuthEntry
         eyebrow="Login"
-        title="Login route scaffolded."
-        description="This route will connect to the auth resource and session flow defined in the design brief."
+        title="Sign in to access your library, player, and profile."
+        description="This route acts as the mock auth entry point while JWT flows are still backend-free."
+        mode="login"
       />
     </SiteShell>
   );

@@ -571,7 +571,7 @@ Each phase should be completed fully before moving to the next one unless depend
 
 ### Phase 2 - Localization And Direction Foundation
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - make locale/direction a first-class concern from the start
 - Scope:
@@ -584,13 +584,19 @@ Each phase should be completed fully before moving to the next one unless depend
   - locale-aware app shell
   - direction-aware layout base
   - typed locale utilities
+- Completed notes:
+  - locale metadata and normalization helpers were added
+  - `LocaleProvider` and `useLocale` are now available app-wide
+  - `html[lang]` and `html[dir]` now sync with selected locale
+  - a starter locale switcher is mounted in the global shell
+  - locale persistence is wired through `localStorage`
 - Exit criteria:
   - English works as default
   - architecture supports Persian and Russian without refactor
 
 ### Phase 3 - Design System Foundation
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - create reusable UI primitives consistent with the brand direction
 - Scope:
@@ -606,12 +612,17 @@ Each phase should be completed fully before moving to the next one unless depend
   - reusable UI base
   - consistent visual system
   - primitives ready for all main pages
+- Completed notes:
+  - reusable UI primitives were added for buttons, badges, cards, inputs, section headings, loading, empty, and error states
+  - shared utility for class composition was added
+  - existing shell and placeholder components were migrated onto the new primitives
+  - the home route now serves as a live preview area for the design-system foundation
 - Exit criteria:
   - new pages can be assembled without repeated one-off styling
 
 ### Phase 4 - Mock Data And Types
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - define stable fake data and shared contracts before complex page work
 - Scope:
@@ -626,12 +637,17 @@ Each phase should be completed fully before moving to the next one unless depend
 - Deliverables:
   - reusable typed mock data
   - no page blocked on backend availability
+- Completed notes:
+  - shared domain types now cover books, reviews, access-state presentation, library items, profile summary, payment verification, player scenarios, and auth scenarios
+  - mock data is now organized by feature domain instead of staying inline in pages
+  - home route previews the active mock contracts for books, library, player, purchase, and auth
+  - pages can now be built against stable local data without waiting for backend integration
 - Exit criteria:
   - every planned page can render from local mock data
 
 ### Phase 5 - Global App Shell
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - create the shared layout skeleton used across routes
 - Scope:
@@ -644,12 +660,16 @@ Each phase should be completed fully before moving to the next one unless depend
 - Deliverables:
   - cohesive global shell
   - route-to-route consistency
+- Completed notes:
+  - global shell now includes active navigation, search placement, locale switching, auth placeholders, API-resource subnav, and a shared footer
+  - shared layout now communicates product structure consistently across all routes
+  - the shell is now strong enough for page-specific implementations to plug into without reworking header/footer architecture
 - Exit criteria:
   - all pages can plug into the same shell cleanly
 
 ### Phase 6 - Landing Page
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - implement the discovery-first branded homepage
 - Scope:
@@ -662,12 +682,17 @@ Each phase should be completed fully before moving to the next one unless depend
 - Deliverables:
   - polished landing page
   - strong first-impression page
+- Completed notes:
+  - home route now implements a real landing page instead of an internal scaffold preview
+  - landing includes hero, featured books, category grid, how-it-works section, RTL/LTR messaging, and sticky player preview
+  - featured content is driven from typed mock data instead of inline placeholders
+  - the page now aligns with the dark-first premium direction defined in the brief
 - Exit criteria:
   - landing supports discovery and matches premium direction
 
 ### Phase 7 - Catalog Page
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - implement browsing UI around catalog mock data
 - Scope:
@@ -678,12 +703,17 @@ Each phase should be completed fully before moving to the next one unless depend
   - responsive card layout
 - Deliverables:
   - functional visual catalog shell
+- Completed notes:
+  - replaced the catalog placeholder with a real browsing page
+  - implemented filter pills, sort label, library-owned section, browse-all section, and responsive card grid
+  - access-state presentation is now visible directly inside catalog cards
+  - added sticky bottom player continuation bar to match catalog reference direction
 - Exit criteria:
   - discovery flow continues cleanly from landing into browsing
 
 ### Phase 8 - Book Detail And Access States
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - implement trust-focused detail page with explicit state coverage
 - Scope:
@@ -697,12 +727,17 @@ Each phase should be completed fully before moving to the next one unless depend
   - access_expired/invalid state
 - Deliverables:
   - one detail template capable of rendering all required states
+- Completed notes:
+  - implemented the dynamic book detail route with trust-focused metadata, pricing, reviews, and CTA structure
+  - the selected book now renders through a shared detail template instead of a placeholder
+  - all 5 access states are explicitly displayed in a dedicated state gallery on the detail route
+  - purchased, payment_pending, and access_expired states each have distinct explanatory UI blocks
 - Exit criteria:
   - all 5 states are visibly and structurally supported
 
 ### Phase 9 - Library And Profile
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - implement user-side ownership and account experience
 - Scope:
@@ -713,12 +748,17 @@ Each phase should be completed fully before moving to the next one unless depend
   - logout placeholder flow
 - Deliverables:
   - usable mock profile/library experience
+- Completed notes:
+  - replaced both library and profile placeholders with ownership-focused route implementations
+  - added a reusable library-list component and used it across library and profile flows
+  - profile now shows account summary, quick actions, and logout placeholder state
+  - library now highlights resume listening, ownership summary, and progress visibility
 - Exit criteria:
   - purchased-content ownership is clearly represented
 
 ### Phase 10 - Player Experience
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - implement the listening UI and its state model
 - Scope:
@@ -731,12 +771,17 @@ Each phase should be completed fully before moving to the next one unless depend
   - final failure recovery UI
 - Deliverables:
   - full player page with UX states
+- Completed notes:
+  - replaced the player placeholder with a full listening route implementation
+  - added chapter list, playback controls, streaming summary, state cards, and a silent-retry implementation guide
+  - player route is now driven from typed player scenarios and explicit signed-URL state modeling
+  - loading, valid playback, and retry/failure messaging now have distinct UI treatment
 - Exit criteria:
   - signed URL lifecycle is represented cleanly in UI
 
 ### Phase 11 - Payment Success Verification
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - implement the pending verification success flow correctly
 - Scope:
@@ -746,12 +791,17 @@ Each phase should be completed fully before moving to the next one unless depend
   - handoff to library/player CTA
 - Deliverables:
   - payment success UX that does not fake immediate access
+- Completed notes:
+  - replaced the payment success placeholder with a verification-first route implementation
+  - pending and confirmed scenarios now render explicitly on the page
+  - CTA handoff to library/player only appears in the confirmed state
+  - the page now documents the core rule that access should not be claimed before backend confirmation
 - Exit criteria:
   - flow reflects backend-confirmed access model
 
 ### Phase 12 - Auth And Route Protection Skeleton
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - wire auth/session structure at scaffold level
 - Scope:
@@ -762,12 +812,17 @@ Each phase should be completed fully before moving to the next one unless depend
   - secure logout structure
 - Deliverables:
   - route-protection-ready architecture
+- Completed notes:
+  - added a mock auth provider with session-state persistence and silent access-token refresh simulation
+  - protected route wrapper now guards `/library`, `/player/:id`, and `/profile`
+  - login and register routes now act as usable mock auth entry points instead of placeholders
+  - shell auth controls can now simulate valid session, access-token expiry, refresh-token expiry, and logout states
 - Exit criteria:
   - protected areas respect auth state at UI level
 
 ### Phase 13 - Polish And Consistency Pass
 
-- Status: `pending`
+- Status: `completed`
 - Goal:
   - tighten consistency and remove rough edges
 - Scope:
@@ -778,17 +833,22 @@ Each phase should be completed fully before moving to the next one unless depend
   - basic accessibility pass
 - Deliverables:
   - coherent MVP-level frontend
+- Completed notes:
+  - added skip link, focus-visible styles, and active-page accessibility cues in navigation
+  - cleaned up copy consistency across protected routes and account actions
+  - connected profile logout UI to the auth skeleton
+  - completed a final verification pass with clean lint and production build results
 - Exit criteria:
   - no major visual or structural inconsistency remains
 
 ## Current Progress Tracker
 
-- Current phase: `Phase 2 - Localization And Direction Foundation`
-- Overall state: `Phase 1 scaffold complete and verified; foundation is ready for locale/direction implementation`
+- Current phase: `Completed`
+- Overall state: `All planned phases in the current frontend roadmap are implemented and verified at MVP scaffold level`
 - Immediate next step:
-  - implement locale model and direction plumbing
+  - connect real backend APIs, final logo asset, and production copy when ready
 - Current blockers:
-  - none for Phase 2
+  - none in the current scaffold roadmap
 - Deferred items:
   - final logo asset
   - real API integration

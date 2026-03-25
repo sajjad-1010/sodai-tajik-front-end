@@ -1,13 +1,14 @@
+import { AuthEntry } from "@/components/auth/auth-entry";
 import { SiteShell } from "@/components/layout/site-shell";
-import { RoutePlaceholder } from "@/components/ui/route-placeholder";
 
 export default function RegisterPage() {
   return (
     <SiteShell>
-      <RoutePlaceholder
+      <AuthEntry
         eyebrow="Register"
-        title="Register route scaffolded."
-        description="This route is reserved for the account creation flow around the auth domain."
+        title="Create an account before buying or listening."
+        description="This route is the mock account-creation entry point while the real auth backend is still pending."
+        mode="register"
       />
     </SiteShell>
   );

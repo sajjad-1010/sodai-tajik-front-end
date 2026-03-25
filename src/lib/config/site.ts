@@ -15,6 +15,33 @@ export const appRoutes = [
   { href: "/payment/success", label: "Payment" },
 ] as const;
 
+export const shellDomains = [
+  "auth",
+  "books",
+  "purchase",
+  "library",
+  "player/access",
+] as const;
+
+export const shellFooterLinks = [
+  {
+    label: "Discovery",
+    description: "Landing, catalog, and search-led exploration.",
+  },
+  {
+    label: "Trust",
+    description: "Detail pages, pricing clarity, and reviews.",
+  },
+  {
+    label: "Listening",
+    description: "Player, signed URL access, and recovery UX.",
+  },
+  {
+    label: "Account",
+    description: "Profile, library, and session-aware flows.",
+  },
+] as const;
+
 export const productPillars = [
   {
     title: "Discovery",

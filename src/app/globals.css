@@ -23,14 +23,19 @@
 }
 
 html {
-  background: var(--color-bg-primary);
+  scroll-behavior: smooth;
 }
+
+html { background: var(--color-bg-primary); }
 
 body {
   min-height: 100vh;
   background: radial-gradient(circle at top, #1b1b2a 0%, var(--color-bg-primary) 42%);
   color: var(--color-text-primary);
   font-family: var(--font-inter), sans-serif;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 html[lang="fa"] body,
@@ -50,6 +55,11 @@ select {
   font: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
@@ -57,6 +67,10 @@ select {
 .container-shell {
   width: min(1200px, calc(100% - 2rem));
   margin-inline: auto;
+}
+
+html[dir="rtl"] .container-shell {
+  direction: rtl;
 }
 
 .surface {
